@@ -17,20 +17,20 @@ export const portfolioItems = [
       "https://play.google.com/store/apps/details?id=co.shopney.halazoon&hl=ar",
   },
   {
-    id: 2,
+    id: 6,
     category: "app",
-    title: "مرحبا",
+    title: "مكتبة مدرستي",
     project_type: "تطبيق موبايل",
     delivery_mode: "iOS + Android",
-    image_url: "/portfolio/Screenshot 2026-04-15 203031.png",
+    image_url: "/portfolio/Screenshot 2026-05-21 164051.png",
     short_description:
-      "تطبيق موبايل مخصص للوصول السريع إلى الخدمة مع تصميم واضح وتجربة استخدام عملية.",
-    tech_stack: "Mobile App",
+      "تطبيق متجر إلكتروني مخصص لبيع الكتب والقرطاسية والمستلزمات المدرسية بطريقة سهلة ومنظمة على الموبايل.",
+     tech_stack: "E-commerce App",
     project_url: "",
     app_store_url:
-      "https://apps.apple.com/us/app/%D9%85%D8%B1%D8%AD%D8%A8%D8%A7/id6755193765",
+      "https://apps.apple.com/app/مكتبة-مدرستي/id6766591525",
     google_play_url:
-      "https://play.google.com/store/apps/details?id=com.napoll.marhabaa&pcampaignid=web_share",
+      "https://play.google.com/store/apps/details?id=com.napol.madrasati",
   },
   {
     id: 3,
@@ -78,22 +78,6 @@ export const portfolioItems = [
       "https://play.google.com/store/apps/details?id=com.napol.mchemistry&pcampaignid=web_share",
   },
   {
-    id: 6,
-    category: "app",
-    title: "اكاديمية الاستاذ مناف الكريطي",
-    project_type: "تطبيق موبايل",
-    delivery_mode: "iOS + Android",
-    image_url: "/portfolio/Screenshot 2026-04-15 203947.png",
-    short_description:
-      "تطبيق أكاديمي مخصص للوصول إلى المحتوى التعليمي بشكل منظم وسلس على الموبايل.",
-    tech_stack: "Education App",
-    project_url: "",
-    app_store_url:
-      "https://apps.apple.com/us/app/%D8%A7%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%A7%D8%B0-%D9%85%D9%86%D8%A7%D9%81-%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D8%B7%D9%8A/id6751441542",
-    google_play_url:
-      "",
-  },
-  {
     id: 7,
     category: "app",
     title: "Jeras",
@@ -139,6 +123,51 @@ export const portfolioItems = [
       "https://apps.apple.com/us/app/wasalni-%D9%88%D8%B5%D9%84%D9%86%D9%8A/id6757957945",
     google_play_url:
       "https://play.google.com/store/apps/details?id=com.napol.wasalni",
+  },
+  {
+    id: 10,
+    category: "app",
+    title: "Auto Parts",
+    project_type: "تطبيق موبايل",
+    delivery_mode: "iOS + Android",
+    image_url: "/portfolio/Screenshot 2026-05-21 164423.png",
+    short_description:
+      "تطبيق متجر إلكتروني مختص ببيع قطع غيار السيارات، يسهّل على المستخدمين تصفح المنتجات وطلب القطع المناسبة بسرعة وبواجهة منظمة.",
+    tech_stack: "Auto Parts E-commerce App",
+    project_url: "",
+    app_store_url:
+      "https://apps.apple.com/app/auto-part-%D8%A6%D9%88%D8%AA%D9%88%D8%A8%D8%A7%D8%B1%D8%AA/id6763321207",
+    google_play_url:
+      "https://play.google.com/store/apps/details?id=com.napol.auto_parts_app",
+  },
+
+  {
+    id: 18,
+    category: "web",
+    title: "Dentacollab",
+    project_type: "موقع شركة",
+    delivery_mode: "منصة تعريفية",
+    image_url: "/portfolio/Screenshot 2026-05-21 165144.png",
+    short_description:
+      "موقع تعريفي مختص بمجال طب الأسنان، يهدف إلى عرض خدمات ومنتجات Dentacollab بطريقة احترافية مع صفحات تعريفية وتواصل سهلة الاستخدام.",
+    tech_stack: "واجهة عربية, طب الأسنان, صفحات تعريفية, تواصل",
+    project_url: "https://dentacollab.com",
+    app_store_url: "",
+    google_play_url: "",
+  },
+  {
+    id: 19,
+    category: "web",
+    title: "جوهرة الوراث",
+    project_type: "موقع شركة",
+    delivery_mode: "منصة تعريفية",
+    image_url: "/portfolio/Screenshot 2026-05-21 163125.png",
+    short_description:
+      "موقع تعريفي لشركة جوهرة الوراث، يبرز هوية الشركة ومنتجاتها من الحلويات الصينية الأصيلة بأسلوب احترافي وجذاب، مع واجهة سهلة الاستخدام وتصميم متناسق يعكس جودة العلامة التجارية",
+    tech_stack: "واجهة عربية, عرض مشاريع, صفحات استثمار",
+    project_url: "https://jawharatalwirath.com",
+    app_store_url: "",
+    google_play_url: "",
   },
   {
     id: 20,
