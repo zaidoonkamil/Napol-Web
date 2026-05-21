@@ -3,14 +3,15 @@ import "./globals.css";
 
 const cairo = Cairo({
   subsets: ["arabic", "latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700", "800", "900"],
   display: "swap",
+  variable: "--font-cairo",
 });
 
 export const metadata = {
-  title: "Napol Tg | حلول رقمية احترافية",
+  title: "Napol Technology | نابل تكنولوجي",
   description:
-    "Napol Tg شركة رقمية متخصصة بتصميم وبرمجة التطبيقات والمواقع الاحترافية مع حضور بصري راقٍ.",
+    "متخصصون في بناء تطبيقات الموبايل والمواقع الإلكترونية بمستوى عالمي. Specialists in mobile apps, web platforms, and turning ideas into digital products.",
   icons: {
     icon: "/site-icon.svg",
     shortcut: "/site-icon.svg",
@@ -21,7 +22,7 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="ar" dir="rtl">
-      <body className={cairo.className}>{children}</body>
+      <body className={cairo.variable}>{children}</body>
     </html>
   );
 }
