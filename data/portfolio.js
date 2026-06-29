@@ -17,6 +17,22 @@ export const portfolioItems = [
       "https://play.google.com/store/apps/details?id=co.shopney.halazoon&hl=ar",
   },
   {
+    id: 11,
+    category: "app",
+    title: "لكمة",
+    project_type: "تطبيق موبايل",
+    delivery_mode: "iOS + Android",
+    image_url: "/portfolio/Screenshot 2026-06-29 155026.png",
+    short_description:
+      "تطبيق موبايل يوفر خدمة التوصيل والتسوق من المطاعم عبر الانترنت.",
+     tech_stack: "E-commerce App",
+    project_url: "",
+    app_store_url:
+      "https://apps.apple.com/us/app/%D9%84%DA%AF%D9%85%D8%A9/id6774774995",
+    google_play_url:
+      "https://play.google.com/store/apps/details?id=com.napol.liqima",
+  },
+  {
     id: 6,
     category: "app",
     title: "مكتبة مدرستي",
@@ -109,6 +125,22 @@ export const portfolioItems = [
       "https://play.google.com/store/apps/details?id=com.napol.rido",
   },
   {
+    id: 12,
+    category: "app",
+    title: "ريدو سوريا",
+    project_type: "تطبيق موبايل",
+    delivery_mode: "iOS + Android",
+    image_url: "/portfolio/Screenshot 2026-06-29 155626.png",
+    short_description:
+      "تطبيق موبايل يركز على الخدمة والتنقل السريع مع واجهة مرتبة ومتوافقة مع المنصتين.",
+    tech_stack: "Mobile App",
+    project_url: "",
+    app_store_url:
+      "https://apps.apple.com/us/app/%D8%B1%D9%8A%D8%AF%D9%88-%D8%B3%D9%88%D8%B1%D9%8A%D8%A7/id6781307952",
+    google_play_url:
+      "https://play.google.com/store/apps/details?id=com.napol.ridosyria.rido_syria_app",
+  },
+  {
     id: 9,
     category: "app",
     title: "Wasalni",
@@ -186,19 +218,33 @@ export const portfolioItems = [
   {
     id: 21,
     category: "web",
-    title: "الخيرات العراقية",
+    title: "مكتبة الياقوت",
     project_type: "موقع شركة",
-    delivery_mode: "منصة تعريفية",
-    image_url: "/portfolio/Screenshot 2026-04-15 185532.png",
+    delivery_mode: "متجر الكتروني",
+    image_url: "/portfolio/Screenshot 2026-06-29 153912.png",
     short_description:
-      "موقع لشركة الخيرات العراقية يعرض المشاريع والاستثمارات الزراعية والحيوانية والصناعات الغذائية مع صفحات تعريف وتواصل.",
+      "موقع متجر إلكتروني مخصص لبيع الكتب والقرطاسية والمستلزمات المدرسية بطريقة سهلة ومنظمة على الموبايل.",
     tech_stack: "واجهة عربية, عرض مشاريع, صفحات استثمار",
-    project_url: "https://ikh.com.iq",
+    project_url: "https://al-yaqout-store.com/",
     app_store_url: "",
     google_play_url: "",
   },
   {
     id: 22,
+    category: "web",
+    title: "Eng Express",
+    project_type: "شحن بضائع",
+    delivery_mode: "موقع شركة + خدمات",
+    image_url: "/portfolio/Screenshot 2026-06-29 154701.png",
+    short_description:
+      "موقع مع داشبورد لشركة Eng Express IQ، يعرض خدمات الشحن والتوصيل مع صفحات تعريفية وتواصل سهلة الاستخدام.",
+    tech_stack: "Engineering Services, Arabic/English Content, Contact Pages",
+    project_url: "https://engexpressiq.com/u/089f62a5-d315-4797-bc0c-7a1d9a1394d7",
+    app_store_url: "",
+    google_play_url: "",
+  },
+  {
+    id: 23,
     category: "web",
     title: "Al-Baidaq Al-Aswad",
     project_type: "موقع هندسي",
@@ -208,20 +254,6 @@ export const portfolioItems = [
       "موقع لشركة هندسية عراقية يعرض خدمات الصيانة الكهربائية والميكانيكية والمحركات والمولدات وأنظمة التحكم والتجهيزات الصناعية.",
     tech_stack: "Engineering Services, Arabic/English Content, Contact Pages",
     project_url: "https://albaidakalaswad.iq",
-    app_store_url: "",
-    google_play_url: "",
-  },
-  {
-    id: 23,
-    category: "web",
-    title: "Chama Net",
-    project_type: "منصة محتوى",
-    delivery_mode: "بوابة أخبار",
-    image_url: "/portfolio/Screenshot 2026-04-15 185425.png",
-    short_description:
-      "منصة نشر ومحتوى إخباري باللغة الكردية تركز على المقالات والموضوعات العامة ضمن واجهة قراءة واضحة.",
-    tech_stack: "News Portal, Kurdish Content, Article Layouts",
-    project_url: "https://chamanet.net",
     app_store_url: "",
     google_play_url: "",
   },
