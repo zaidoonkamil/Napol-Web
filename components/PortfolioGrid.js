@@ -1,118 +1,260 @@
-import Image from 'next/image';
+'use client';
 
-function StoreBadge({ href, label, icon, tone }) {
-  if (!href) return null;
+import { useCallback, useEffect, useState } from 'react';
+import Image from 'next/image';
+import { AnimatePresence, LayoutGroup, motion } from 'motion/react';
+import Icon from '@/components/Icon';
+import { ProjectLinks, hostOf } from '@/components/frames';
+import { Tilt } from '@/components/motion/primitives';
+
+const ease = [0.22, 1, 0.36, 1];
+
+function textOf(item, isAr) {
+  return {
+    type: isAr ? item.project_type : item.type_en || item.project_type,
+    desc: isAr ? item.short_description : item.description_en || item.short_description,
+  };
+}
+
+function Card({ item, index, isAr, t, onOpen }) {
+  const { type, desc } = textOf(item, isAr);
+  const isApp = item.category === 'app';
   return (
-    <a
-      className={`store-badge ${tone === 'apple' ? 'store-badge-apple' : 'store-badge-google'}`}
-      href={href}
-      target="_blank"
-      rel="noreferrer"
-      aria-label={label}
+    <motion.div
+      layout
+      initial={{ opacity: 0, y: 40, scale: 0.94 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.25 } }}
+      transition={{ duration: 0.6, ease, delay: Math.min(index, 8) * 0.05 }}
     >
-      <span className="store-badge-icon" aria-hidden="true">{icon}</span>
-      <span className="store-badge-text">{label}</span>
-    </a>
+      <Tilt
+        as="article"
+        className="wcard"
+        max={6}
+        role="button"
+        tabIndex={0}
+        aria-label={`${t.details}: ${item.title}`}
+        onClick={() => onOpen(item.id)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onOpen(item.id);
+          }
+        }}
+      >
+        <motion.div layoutId={`media-${item.id}`} className="wcard-media">
+          <div className="wcard-bar">
+            <span className="bframe-dots" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+            <span className="wcard-host">{hostOf(item)}</span>
+          </div>
+          <div className="wcard-img">
+            <Image src={item.image_url} alt={item.title} fill sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 380px" />
+            <span className="wcard-hover" aria-hidden="true">
+              <span>
+                <Icon name="eye" size={18} />
+                {t.details}
+              </span>
+            </span>
+          </div>
+          <span className={`wcard-kind ${isApp ? 'is-app' : 'is-web'}`}>
+            <Icon name={isApp ? 'phone' : 'web'} size={13} />
+            {isApp ? t.app : t.web}
+          </span>
+        </motion.div>
+
+        <div className="wcard-body">
+          <div className="wcard-meta">
+            <span>{type}</span>
+            <i aria-hidden="true" />
+            <span>{item.delivery_mode}</span>
+          </div>
+          <h3>
+            <bdi>{item.title}</bdi>
+          </h3>
+          <p>{desc}</p>
+          <ProjectLinks item={item} visitLabel={t.visit} className="wcard-links" />
+        </div>
+      </Tilt>
+    </motion.div>
   );
 }
 
-const AppleIcon = (
-  <svg viewBox="0 0 24 24" fill="currentColor" focusable="false">
-    <path d="M15.36 12.45c.02 2.02 1.77 2.69 1.79 2.7-.01.05-.28.96-.92 1.91-.55.82-1.13 1.63-2.03 1.65-.88.02-1.17-.52-2.18-.52-1.02 0-1.34.5-2.16.54-.86.03-1.52-.87-2.08-1.69-1.15-1.67-2.03-4.72-.85-6.79.58-1.03 1.63-1.68 2.76-1.7.86-.02 1.68.58 2.18.58.5 0 1.45-.72 2.44-.62.41.02 1.58.17 2.32 1.27-.06.03-1.38.81-1.37 2.67Zm-1.99-5.69c.46-.56.78-1.33.69-2.1-.67.03-1.49.44-1.97 1-.43.5-.81 1.28-.71 2.03.75.06 1.52-.38 1.99-.93Z" />
-  </svg>
-);
+function Lightbox({ items, openId, setOpenId, isAr, t }) {
+  const idx = items.findIndex((i) => i.id === openId);
+  const item = items[idx];
 
-const GoogleIcon = (
-  <svg viewBox="0 0 24 24" fill="currentColor" focusable="false">
-    <path d="M3.6 2.86 13.73 13 3.63 23.1c-.4-.2-.63-.57-.63-1.11V3.98c0-.53.21-.91.6-1.12Z" opacity=".85" />
-    <path d="M16.88 16.14 6.24 22.3 14.56 14l2.32 2.14Z" opacity=".7" />
-    <path d="M16.93 7.81 14.56 10 6.2 1.69l10.73 6.12Z" />
-    <path d="m21 11.98-4.07 2.35L14.1 11.7l2.83-2.62L21 11.41c.67.39.67 1.18 0 1.57Z" opacity=".9" />
-  </svg>
-);
+  const go = useCallback(
+    (d) => {
+      if (idx < 0) return;
+      setOpenId(items[(idx + d + items.length) % items.length].id);
+    },
+    [idx, items, setOpenId]
+  );
 
-export default function PortfolioGrid({
-  items = [],
-  lang = 'ar',
-  visitLabel = 'زيارة المشروع',
-  emptyTitle,
-  emptyText,
-}) {
-  if (!items.length) {
-    return (
-      <div className="empty-state">
-        <span className="eyebrow">{lang === 'ar' ? 'معرض الأعمال' : 'Portfolio'}</span>
-        <h3>{emptyTitle || (lang === 'ar' ? 'لم تتم إضافة أعمال بعد' : 'No projects added yet')}</h3>
-        <p>{emptyText || (lang === 'ar' ? 'أضف مشروعاً يدوياً من ملف البيانات.' : 'Add a project manually from the data file.')}</p>
-      </div>
-    );
-  }
+  useEffect(() => {
+    if (!item) return;
+    const onKey = (e) => {
+      if (e.key === 'Escape') setOpenId(null);
+      const fwd = isAr ? 'ArrowLeft' : 'ArrowRight';
+      const back = isAr ? 'ArrowRight' : 'ArrowLeft';
+      if (e.key === fwd) go(1);
+      if (e.key === back) go(-1);
+    };
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [item, go, isAr, setOpenId]);
+
+  const info = item ? textOf(item, isAr) : null;
 
   return (
-    <div className="portfolio-grid">
-      {items.map((item) => (
-        <article className="project-card" key={item.id}>
-          <div className="project-media">
-            <Image
-              src={item.image_url}
-              alt={item.title}
-              fill
-              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-              style={{ objectFit: 'cover' }}
-            />
-          </div>
+    <AnimatePresence>
+      {item && (
+        <motion.div
+          key="lb"
+          className="lb"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.3 }}
+          onClick={() => setOpenId(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={item.title}
+        >
+          <div className="lb-panel" onClick={(e) => e.stopPropagation()}>
+            <motion.div layoutId={`media-${item.id}`} className="lb-media" transition={{ duration: 0.55, ease }}>
+              <div className="wcard-bar">
+                <span className="bframe-dots" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
+                </span>
+                <span className="wcard-host">{hostOf(item)}</span>
+              </div>
+              <div className="lb-img">
+                <Image src={item.image_url} alt={item.title} fill sizes="(max-width: 900px) 94vw, 760px" />
+              </div>
+            </motion.div>
 
-          <div className="project-copy">
-            <div className="project-meta">
-              <span>{item.project_type}</span>
-              <span>{item.delivery_mode}</span>
-            </div>
-
-            <h3>{item.title}</h3>
-            <p>{item.short_description}</p>
-
-            <div className="tag-row">
-              {item.tech_stack
-                ?.split(',')
-                .map((t) => t.trim())
-                .filter(Boolean)
-                .map((tag) => (
-                  <span key={tag}>{tag}</span>
-                ))}
-            </div>
-
-            <div className="store-links">
-              {item.project_url && (
-                <a
-                  className="inline-link"
-                  href={item.project_url}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {visitLabel}
-                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M2.5 9.5 9.5 2.5M9.5 2.5H4.5M9.5 2.5v5" />
-                  </svg>
-                </a>
+            <motion.div
+              key={item.id}
+              className="lb-info"
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, ease, delay: 0.15 }}
+            >
+              <div className="lb-top">
+                <span className="lb-count" dir="ltr">
+                  {String(idx + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}
+                </span>
+                <button className="lb-close" onClick={() => setOpenId(null)} aria-label={t.close}>
+                  <Icon name="close" size={20} />
+                </button>
+              </div>
+              <span className={`wcard-kind static ${item.category === 'app' ? 'is-app' : 'is-web'}`}>
+                <Icon name={item.category === 'app' ? 'phone' : 'web'} size={13} />
+                {item.category === 'app' ? t.app : t.web}
+              </span>
+              <h3>
+            <bdi>{item.title}</bdi>
+          </h3>
+              <div className="wcard-meta">
+                <span>{info.type}</span>
+                <i aria-hidden="true" />
+                <span>{item.delivery_mode}</span>
+              </div>
+              <p>{info.desc}</p>
+              {item.tech_stack && (
+                <div className="lb-tags">
+                  {item.tech_stack
+                    .split(',')
+                    .map((s) => s.trim())
+                    .filter(Boolean)
+                    .map((s) => (
+                      <span key={s}>{s}</span>
+                    ))}
+                </div>
               )}
-
-              <StoreBadge
-                href={item.app_store_url}
-                label="App Store"
-                tone="apple"
-                icon={AppleIcon}
-              />
-
-              <StoreBadge
-                href={item.google_play_url}
-                label="Google Play"
-                tone="google"
-                icon={GoogleIcon}
-              />
-            </div>
+              <ProjectLinks item={item} visitLabel={t.visit} className="lb-links" />
+              <div className="lb-nav">
+                <button onClick={() => go(-1)}>
+                  <Icon name="chevron" size={20} className="flip-ltr" />
+                  {t.prev}
+                </button>
+                <button onClick={() => go(1)}>
+                  {t.next}
+                  <Icon name="chevron" size={20} className="flip-rtl" />
+                </button>
+              </div>
+            </motion.div>
           </div>
-        </article>
-      ))}
-    </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
+export default function PortfolioGrid({ items = [], isAr = true, t }) {
+  const [filter, setFilter] = useState('all');
+  const [openId, setOpenId] = useState(null);
+
+  const counts = {
+    all: items.length,
+    app: items.filter((i) => i.category === 'app').length,
+    web: items.filter((i) => i.category === 'web').length,
+  };
+  const visible = filter === 'all' ? items : items.filter((i) => i.category === filter);
+  const tabs = [
+    { key: 'all', label: t.all },
+    { key: 'app', label: t.apps },
+    { key: 'web', label: t.webs },
+  ];
+
+  return (
+    <LayoutGroup>
+      <div className="wtabs" role="tablist" aria-label={t.filterLabel}>
+        {tabs.map((tab) => (
+          <button
+            key={tab.key}
+            role="tab"
+            aria-selected={filter === tab.key}
+            className={`wtab ${filter === tab.key ? 'active' : ''}`}
+            onClick={() => setFilter(tab.key)}
+          >
+            {filter === tab.key && (
+              <motion.span layoutId="wtab-pill" className="wtab-pill" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />
+            )}
+            <span className="wtab-label">{tab.label}</span>
+            <span className="wtab-count">{counts[tab.key]}</span>
+          </button>
+        ))}
+      </div>
+
+      {visible.length ? (
+        <motion.div layout className="wgrid">
+          <AnimatePresence mode="popLayout">
+            {visible.map((item, i) => (
+              <Card key={item.id} item={item} index={i} isAr={isAr} t={t} onOpen={setOpenId} />
+            ))}
+          </AnimatePresence>
+        </motion.div>
+      ) : (
+        <div className="work-empty">
+          <h3>{t.emptyTitle}</h3>
+          <p>{t.emptyText}</p>
+        </div>
+      )}
+
+      <Lightbox items={visible} openId={openId} setOpenId={setOpenId} isAr={isAr} t={t} />
+    </LayoutGroup>
   );
 }
