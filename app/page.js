@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Icon from '@/components/Icon';
 import PortfolioGrid from '@/components/PortfolioGrid';
 import { KineticBand, ScrollProgress } from '@/components/motion/primitives';
+import usePauseOffscreen from '@/components/motion/usePauseOffscreen';
 import About from '@/components/sections/About';
 import Services from '@/components/sections/Services';
 import Showcase from '@/components/sections/Showcase';
@@ -51,6 +52,8 @@ export default function HomePage() {
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  usePauseOffscreen();
 
   const wa = whatsappLink(tx.hero.waMsg);
   const year = new Date().getFullYear();

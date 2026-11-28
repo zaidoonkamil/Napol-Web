@@ -161,12 +161,27 @@ function Ball({ ball, index }) {
   );
 }
 
+function StaticBall({ ball }) {
+  return (
+    <span className="ball" style={{ left: `${ball.x}%`, top: `${ball.y}%`, width: ball.size, height: ball.size }}>
+      <span className={`ball-dot is-static ${ball.ring ? 'is-ring' : ''}`} style={{ '--c': ball.color }} />
+    </span>
+  );
+}
+
+/* On phones the balls stay still: no per-ball scroll tracking */
 export function Balls({ items }) {
+  const [small, setSmall] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 960px), (hover: none)');
+    const update = () => setSmall(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
   return (
     <div className="balls" aria-hidden="true">
-      {items.map((b, i) => (
-        <Ball key={i} ball={b} index={i} />
-      ))}
+      {items.map((b, i) => (small ? <StaticBall key={i} ball={b} /> : <Ball key={i} ball={b} index={i} />))}
     </div>
   );
 }

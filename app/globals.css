@@ -426,13 +426,12 @@ p {
 .hero-glow {
   position: absolute;
   border-radius: 50%;
-  filter: blur(80px);
 }
 
 .hero-glow.g1 {
   width: 520px;
   height: 520px;
-  background: rgba(90, 80, 255, 0.5);
+  background: radial-gradient(closest-side, rgba(90, 80, 255, 0.5), rgba(90, 80, 255, 0.18) 55%, transparent);
   inset-inline-start: -180px;
   bottom: 60px;
 }
@@ -440,7 +439,7 @@ p {
 .hero-glow.g2 {
   width: 380px;
   height: 380px;
-  background: rgba(253, 215, 2, 0.12);
+  background: radial-gradient(closest-side, rgba(253, 215, 2, 0.13), rgba(253, 215, 2, 0.04) 55%, transparent);
   inset-inline-end: 10%;
   top: 30%;
 }
